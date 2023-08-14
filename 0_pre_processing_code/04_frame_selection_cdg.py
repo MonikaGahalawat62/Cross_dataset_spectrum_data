@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 
-def frame_selection_avec(avec_input_path, avec_output_path):
+def frame_select_avec_10fps(avec_input_path, avec_output_path):
     list_files = os.listdir(avec_input_path)
     print(len(list_files))
     count = 1
@@ -89,7 +89,7 @@ outer_path_avec = f"{base_path}Cdg_files_try{code_try}_seg{segment_length}_fps{f
                   f"{code_try}_{segment_length}_{frame_per_second}/"
 train_input_path = initial_path_avec
 train_output_path = outer_path_avec
-frame_select_avec_20fps(train_input_path, train_output_path)
+frame_select_avec_10fps(train_input_path, train_output_path)
 
 # Check code
 # for each_file_check in os.listdir(train_output_path):
