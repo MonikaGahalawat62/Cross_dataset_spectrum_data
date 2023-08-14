@@ -12,10 +12,10 @@ def kineme_input_train(data_list, input_dir_path, output_dir_path, code_try, seg
     train_video_index = []
 
     for each_video_index in range(0, len(data_list)):
-        # data_list is supposed to contain the video name and video label
+        # data_list is supposed to contain the video folder, file name and video label
         each_video_values = data_list[each_video_index]
         print(each_video_values)
-        # initialise the parameters to count the number of segments
+        # initialise the parameters to count the number of segments in each video
         count_segments = 0
         # segment number is used to increment value after individual each segment
         segment_number = 0
@@ -24,6 +24,7 @@ def kineme_input_train(data_list, input_dir_path, output_dir_path, code_try, seg
         each_folder = each_video_values[0]
         each_video = each_video_values[1]
         print(each_folder)
+        # if else because I'm considering two dataset with different naming config - change to read the file
         if each_folder == "3_bdi_final/":
             folder_name = f"3_bdi_final_{code_try}_{segment_length}_{frame_per_second}/"
             each_video_path = input_dir_path + folder_name + each_video + ".csv"
@@ -51,7 +52,7 @@ def kineme_input_train(data_list, input_dir_path, output_dir_path, code_try, seg
             # stack the 3 values as pitch(rx), yaw(ry) and roll (rz)
             seg_pose_stack = np.concatenate((seg_pose_rx, seg_pose_ry, seg_pose_rz), axis=0)
 
-            # from the video name, identify if the file belongs to patient or control
+            # from the video details, identify if the file belongs to patient or control
             actual_label_value = each_video_values[2]
             # print("label of this video", actual_label_value)
 
@@ -118,8 +119,9 @@ def kineme_input_test(data_list, input_dir_path, output_dir_path, len_kineme_tra
     test_video_index = []
     print("len of all train videos ", len_kineme_train)
     for each_video_index in range(0, len(data_list)):
+        # data_list is supposed to contain the video folder, file name and video label
         each_video_values = data_list[each_video_index]
-        # intilise the parameters to count the number of segments
+        # initialise the parameters to count the number of segments
         count_segments = 0
         # segment number is used to increment value after each segment
         segment_number = 0
@@ -127,7 +129,8 @@ def kineme_input_test(data_list, input_dir_path, output_dir_path, len_kineme_tra
         # get the name of video based on its index and save its entire data to a dataframe
         each_folder = each_video_values[0]
         each_video = each_video_values[1]
-        print(each_folder)
+        # print(each_folder)
+        # if else because I'm considering two dataset with different naming config - just change to read the file
         if each_folder == "3_bdi_final/":
             folder_name = f"3_bdi_final_{code_try}_{segment_length}_{frame_per_second}/"
             each_video_path = input_dir_path + folder_name + each_video + ".csv"
