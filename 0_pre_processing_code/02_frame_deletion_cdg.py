@@ -67,9 +67,8 @@ initial_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_
 outer_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_avec/"
 deleted_frame_path = initial_path + "error_info/avec"
 print("Train data")
-# train_path = initial_path
-# delete_error_frames(train_path, deleted_frame_path)
-train_inter_frames = initial_path + "error_info/avec"
 train_path = initial_path
+delete_error_frames(train_path, deleted_frame_path)
+train_inter_frames = initial_path + "error_info/avec"
 interpolate_error_frames(train_path, train_inter_frames)
 
