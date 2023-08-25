@@ -6,6 +6,7 @@ from more_itertools import consecutive_groups
 
 
 def delete_error_frames(input_path, deleted_folder_path):
+    # path to the deleted frames file
     deleted_frames_df = pd.read_csv(deleted_folder_path + "_deleted_error_frames_info.csv")
     for each_test_row in range(0, deleted_frames_df.shape[0]):
         del_folder_name, del_file_name, del_start_frame, del_end_frame = \
@@ -26,7 +27,7 @@ def delete_error_frames(input_path, deleted_folder_path):
         print(error_free_df.shape)
 
 
-def interpolate_error_frames(input_path, inter_file_path):
+def interpolate_error_frames(input_path):
     for each_file in os.listdir(input_path):
         print(each_file)
         each_file_path = input_path + "/" + each_file
@@ -63,12 +64,14 @@ def interpolate_error_frames(input_path, inter_file_path):
                             header=["frame", "timestamp", "pose_Rx", "pose_Ry", "pose_Rz"], index=False)
 
 
-initial_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_avec"
+# path containing the actual openface csv files - this code overwrites the files by removing deleted frames
+initial_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_avec/"
+# output path to save the actual files - since it is the same as input path - to overwrite the csv files
 outer_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_avec/"
+# deleted frames can be found in this folder
 deleted_frame_path = initial_path + "error_info/avec"
-print("Train data")
-train_path = initial_path
-delete_error_frames(train_path, deleted_frame_path)
-train_inter_frames = initial_path + "error_info/avec"
-interpolate_error_frames(train_path, train_inter_frames)
+delete_error_frames(initial_path, deleted_frame_path)
+# not really required - as once frames are deleted then all error frames left can be directly interpolated
+# train_inter_frames = initial_path + "error_info/avec"
+interpolate_error_frames(initial_path)
 

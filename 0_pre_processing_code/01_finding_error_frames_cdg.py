@@ -21,6 +21,7 @@ def finding_errors(input_path, output_path, folder_name):
         print(error_count)
     label_columns = ["frame", "timestamp", "pose_Rx", "pose_Ry", "pose_Rz", "file_name"]
     count_columns = ["file_path", "file_name", "error_count"]
+    # save error info in the output path
     pd.DataFrame(error_frames).to_csv(output_path + folder_name + "_error_frames_info.csv", header=label_columns,
                                       index=False)
     pd.DataFrame(error_count_list).to_csv(output_path + folder_name + "_error_count_info.csv", header=count_columns,
@@ -52,16 +53,19 @@ def finding_errors(input_path, output_path, folder_name):
                 deleted_frames_list.append(
                     [each_folder_name, each_file_name, seq_error_len, start_frame, end_frame])
     column_header = ["folder_name", "file_name", "num_frames", "start_frame", "end_frame"]
+    # saving the error frames in separate files in the defined output folder
     pd.DataFrame(interpolated_frames_list).to_csv(output_path + folder_name + "_interpolated_error_frames_info.csv",
                                                   header=column_header, index=False)
     pd.DataFrame(deleted_frames_list).to_csv(output_path + folder_name + "_deleted_error_frames_info.csv",
                                              header=column_header, index=False)
 
 
+# initial path containing all openface csv files
 initial_path = "./../../../../Desktop/Regression_analysis/01_actual_data/0_avec/"
+# path to save deleted_frames and interpolate_frames list for all files
 outer_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_avec/"
-print("All data")
 train_input = initial_path
+# output folder contains an extra folder extra_info to save the error files
 train_output = outer_path + "error_info/"
 finding_errors(train_input, train_output, "avec")
 

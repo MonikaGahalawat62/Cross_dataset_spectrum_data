@@ -5,7 +5,7 @@ import pandas as pd
 
 def frame_select_avec_10fps(avec_input_path, avec_output_path):
     list_files = os.listdir(avec_input_path)
-    print(len(list_files))
+    # print(len(list_files))
     count = 1
     for each_file in list_files:
         print(count, each_file)
@@ -82,14 +82,16 @@ code_try = 4
 segment_length = 5
 segment_overlap = segment_length / 2
 frame_per_second = 20
+# path common between the input and output folder path
 base_path = "./../../../../Desktop/Contri_2/"
+# input files path - containing the actual openface csv files after removing error and converting to degrees
 initial_path_avec = base_path + "Cdg_files/2_initial_pose_data/2_avec_initial/"
+# output folder path - files will be saved after extracting frame with 10 frame per second for each openface csv file
 outer_path_avec = f"{base_path}Cdg_files_try{code_try}_seg{segment_length}_fps{frame_per_second}/" \
                   f"3_final_pose_data_{code_try}_{segment_length}_{frame_per_second}/3_avec_final_" \
                   f"{code_try}_{segment_length}_{frame_per_second}/"
-train_input_path = initial_path_avec
-train_output_path = outer_path_avec
-frame_select_avec_10fps(train_input_path, train_output_path)
+
+frame_select_avec_10fps(initial_path_avec, outer_path_avec)
 
 # Check code
 # for each_file_check in os.listdir(train_output_path):

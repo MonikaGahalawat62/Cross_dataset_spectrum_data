@@ -27,7 +27,9 @@ def final_preprocess(input_path, output_path):
                            index=False)
 
 
+# path to actual openface csv files after removing the errors
 initial_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_avec/"
+# path to save the updated files
 outer_path = "./../../../../Desktop/Regression_analysis/2_initial_pose_data/2_avec_initial/"
 train_input_path = initial_path
 train_output_path = outer_path
