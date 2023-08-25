@@ -31,7 +31,7 @@ def calculate_sum_per_angle(file_name, input_file_path, output_file_path):
         each_time_segment_sum = [pitch_sum_value, yaw_sum_value, roll_sum_value]
         # save the segment in matrix
         angle_sum_matrix.append(each_time_segment_sum)
-    # save the filess
+    # save the file
     final_sum_matrix = pd.DataFrame(angle_sum_matrix).T
     final_sum_matrix.to_csv(output_file_path + file_name, index=False, header=False)
     print(file_name)
