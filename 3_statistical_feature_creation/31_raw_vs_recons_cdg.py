@@ -26,10 +26,10 @@ def calculate_abs_diff_avec(video_segment_path, actual_head_pose_dir_path, actua
         # get the label name and divide the file_name to get actual file name
         # change it based on how the file names are saved
         if folder_name == "3_bdi_final/":
-            folder_name = f"6_config1_bdi_{code_try}_{segment_length}_{frame_per_second}/"
+            folder_name = f"6_config1_bdi_{code_turn}_{segment_len}_{fps}/"
             actual_file_name = file_name + ".csv"
         else:
-            folder_name = f"6_config1_avec_{code_try}_{segment_length}_{frame_per_second}/"
+            folder_name = f"6_config1_avec_{code_try}_{segment_len}_{fps}/"
             actual_file_name = file_name + "cut_combined.csv"
         actual_file_path = folder_name + actual_file_name
         print(actual_file_path)
@@ -110,16 +110,16 @@ test_kineme_path = kineme_output_path + 'test_kinemes_ts' + str(segment_length) 
 calculate_abs_diff_avec(test_video_segment_path, test_actual_head_pose_data, test_kineme_path, kineme_centre_value_path,
                         output_path, segment_length, code_try, frame_per_second)
 
-# same for the train set - comment if no train set used
-train_actual_head_pose_data = input_dir_path + "train_kineme_data_ts" + str(segment_length) + ".csv"
-
-# path to the video segment information saved when the head pose angles were converted to time-series segments
-train_video_segment_path = input_dir_path + "train_video_segments_ts" + str(segment_length) + ".csv"
-
-# path to test data files
-train_kineme_path = kineme_output_path + 'train_kinemes_ts' + str(segment_length) + '_' + str(nmf_rank) + 'nk' + str(
-    num_kinemes) + '.csv'
-
-calculate_abs_diff_avec(train_video_segment_path, train_actual_head_pose_data, train_kineme_path,
-                        kineme_centre_value_path, output_path, segment_length, code_try, frame_per_second)
+# # same for the train set - comment if no train set used
+# train_actual_head_pose_data = input_dir_path + "train_kineme_data_ts" + str(segment_length) + ".csv"
+#
+# # path to the video segment information saved when the head pose angles were converted to time-series segments
+# train_video_segment_path = input_dir_path + "train_video_segments_ts" + str(segment_length) + ".csv"
+#
+# # path to test data files
+# train_kineme_path = kineme_output_path + 'train_kinemes_ts' + str(segment_length) + '_' + str(nmf_rank) + 'nk' + str(
+#     num_kinemes) + '.csv'
+#
+# calculate_abs_diff_avec(train_video_segment_path, train_actual_head_pose_data, train_kineme_path,
+#                         kineme_centre_value_path, output_path, segment_length, code_try, frame_per_second)
 

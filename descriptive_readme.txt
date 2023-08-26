@@ -48,6 +48,19 @@ Once the above code is executed, the testKinemeSequence will be saved in the tes
 
 convert_mat_to_csv_cdg.m: Convert the testSequence file created in the previous code from mat to csv
 
+31_raw_vs_recons_cdg.py:
+    base_path: common path to input and output files
+    input_dir_path: path to the folder containing actual csv files that are converted to mat for kineme discovery and representation
+    kineme_output_path: path to the kineme files as created after discovering kinemes and converting teh testKinemeSequence to csv
+    output_path: path to save the files created during this code (files containing signed difference of raw vs reconstructed head pose segments)
+Change the path to save files in the function in this code as well: In calculate_abs_diff_avec method, remove the if-else statements and state the path
+to save these files
+
+
+
+
+
+
 
 
 
