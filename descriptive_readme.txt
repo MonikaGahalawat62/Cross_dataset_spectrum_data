@@ -1,4 +1,5 @@
 Description for each file:
+MATLAB version: R2021b
 base_path: in each file this variable states the path common to both input and output folders
 01_finding_error_frames_cdg.py:
     Input_folder: should contain openface csv files for entire data
@@ -35,6 +36,16 @@ base_path: in each file this variable states the path common to both input and o
 kineme_methods_cdg.py:
     Correct the code to read the file directly from the folder which contains the file
     Remove the if-else statements and just add the code to directly read each file
+
+convert_csv_to_mat_cdg.m: Using the files created in the previous code file (test_kineme_data, test_labels, test_time_series),
+create a structure using these lists using the matlab code
+
+Kineme_discovery_cdg: Change the base_path, input_path, output_path in the main.m file to read and save the files
+test_path: path to the testHMData structure created in the previous code
+train_nmf_model_path: path to the trainNMFDecom.mat file (File shared in github folder named Kineme_models in 2_convert_headpose_to_kinemes)
+train_gmm_model: path to the trainGMModel.mat file (File shared in github folder named Kineme_models in 2_convert_headpose_to_kinemes)
+
+
 
 
 
