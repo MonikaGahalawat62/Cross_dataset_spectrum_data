@@ -44,6 +44,11 @@ Kineme_discovery_cdg: Change the base_path, input_path, output_path in the main.
 test_path: path to the testHMData structure created in the previous code
 train_nmf_model_path: path to the trainNMFDecom.mat file (File shared in github folder named Kineme_models in 2_convert_headpose_to_kinemes)
 train_gmm_model: path to the trainGMModel.mat file (File shared in github folder named Kineme_models in 2_convert_headpose_to_kinemes)
+Once the above code is executed, the testKinemeSequence will be saved in the test_output_path
+
+convert_mat_to_csv_cdg.m: Convert the testSequence file created in the previous code from mat to csv
+
+
 
 
 
