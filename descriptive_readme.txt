@@ -33,7 +33,7 @@ base_path: in each file this variable states the path common to both input and o
     with their corresponding labels
 
 kineme_methods_cdg.py:
-    Correct the code to read the file directly from teh folder which contains the file
+    Correct the code to read the file directly from the folder which contains the file
     Remove the if-else statements and just add the code to directly read each file
 
 
