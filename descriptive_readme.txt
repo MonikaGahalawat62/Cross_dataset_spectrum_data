@@ -56,7 +56,8 @@ convert_mat_to_csv_cdg.m: Convert the testSequence file created in the previous 
 Change the path to save files in the function in this code as well: In calculate_abs_diff_avec method, remove the if-else statements and state the path
 to save these files
 
-
+32_sum_angle_diff_cdg.py:
+    define the input and output folders to calculate the sum of head pose segment differences in the files created in previous step
 
 
 

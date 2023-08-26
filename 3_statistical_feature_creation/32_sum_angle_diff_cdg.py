@@ -54,20 +54,20 @@ base_path = f"./../../../../Desktop/Contri_2/Cdg_files_try{code_try}_seg{segment
 input_dir_path = f"{base_path}/6_kineme_files_{code_try}_{segment_length}_{frame_per_second}/" \
                  f"6_config{config}_files_{code_try}_{segment_length}_{frame_per_second}/"
 input_bdi_folder = f"{input_dir_path}/6_config1_bdi_{code_try}_{segment_length}_{frame_per_second}/"
-input_avec_folder = f"{input_dir_path}/6_config1_avec_{code_try}_{segment_length}_{frame_per_second}/"
+# input_avec_folder = f"{input_dir_path}/6_config1_avec_{code_try}_{segment_length}_{frame_per_second}/"
 
-# path to save the files
+# path to save the output files
 output_dir_path = f"{base_path}/7_kineme_sum_angle_files_{code_try}_{segment_length}_{frame_per_second}/" \
                   f"7_config1_bdi_files_{code_try}_{segment_length}_{frame_per_second}/"
 output_bdi_folder = f"{output_dir_path}/7_config1_bdi_{code_try}_{segment_length}_{frame_per_second}/"
-output_avec_folder = f"{output_dir_path}/7_config1_avec_{code_try}_{segment_length}_{frame_per_second}/"
+# output_avec_folder = f"{output_dir_path}/7_config1_avec_{code_try}_{segment_length}_{frame_per_second}/"
 
 # read each file from the input and save to output folder
 for each_train_file in os.listdir(input_bdi_folder):
     calculate_sum_per_angle(each_train_file, input_bdi_folder, output_bdi_folder)
 
-for each_test_file in os.listdir(input_avec_folder):
-    calculate_sum_per_angle(each_test_file, input_avec_folder, output_avec_folder)
+# for each_test_file in os.listdir(input_avec_folder):
+#     calculate_sum_per_angle(each_test_file, input_avec_folder, output_avec_folder)
 
 # # Checking for correctness of file shapes
 # for each_train_file in os.listdir(output_bdi_folder):
