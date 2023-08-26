@@ -53,6 +53,7 @@ convert_mat_to_csv_cdg.m: Convert the testSequence file created in the previous 
     input_dir_path: path to the folder containing actual csv files that are converted to mat for kineme discovery and representation
     kineme_output_path: path to the kineme files as created after discovering kinemes and converting teh testKinemeSequence to csv
     output_path: path to save the files created during this code (files containing signed difference of raw vs reconstructed head pose segments)
+    kineme_centre_value_path: save the kineme centre values file in the kineme_output_path as well (File shared in github folder named Kineme_models in 2_convert_headpose_to_kinemes)
 Change the path to save files in the function in this code as well: In calculate_abs_diff_avec method, remove the if-else statements and state the path
 to save these files
 
