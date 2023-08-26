@@ -16,14 +16,12 @@ error_values_handled = 45  # all values above and below 45deg and -45deg have be
 angle_val_added = 180  # 180 has been added to all head pose values for better clustering and getting non-negative data
 
 
-# all input and output data paths
-new_path = "./../../../../Desktop/Contri_2/Cdg_files_try1_seg5_fps10"
+# common path for all input and output folders
 base_path = "./../../../../Desktop/Contri_2/Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
              str(frame_per_second) + "/"
+# input folder path - containing all processed openface csv files
 initial_dir = base_path + "3_final_pose_data/"
-# folder containing the head pose segment values -
-bdi_folder_path = base_path + "3_final_pose_data/3_bdi_final/"
-avec_folder_path = base_path + "3_final_pose_data/3_avec_final/"
+#
 output_dir = base_path + "4_kineme_input_features/configs_seg" + str(segment_length) + "_fps" + \
              str(frame_per_second) + "_csv/configs2_avec_csv/"
 # Csv files containing the control and patient file information - for labeling
@@ -34,14 +32,17 @@ bdi_pat_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_patient_
 avec_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/avec_control_files.csv", header=None))
 avec_pat_files = np.array(pd.read_csv(base_path + "3_final_pose_data/avec_patient_files.csv", header=None))
 
+# kineme_train_list is the list of files used to discover kinemes
 kineme_train_list = avec_con_files
+# kineme_test_list is the list of files that are to be represented using the discovered kinemes
 kineme_test_list = np.concatenate([avec_pat_files, bdi_con_files, bdi_pat_files])
 # print(kineme_train_list)
 print(len(kineme_train_list))
 print(len(kineme_test_list))
-#
-len_kineme_train = len(kineme_train_list)
+# define the number of files used for discovering the kinemes in the kineme_train_list
+# dthis variable is based on the data list I've used for creating the model
+len_kineme_train = 76
 
-module.kineme_input_train(kineme_train_list, initial_dir, output_dir, segment_length, segment_overlap, frame_per_second)
+# module.kineme_input_train(kineme_train_list, initial_dir, output_dir, segment_length, segment_overlap, frame_per_second)
 module.kineme_input_test(kineme_test_list, initial_dir, output_dir, len_kineme_train, segment_length, segment_overlap,
                          frame_per_second)

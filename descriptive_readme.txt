@@ -1,5 +1,5 @@
 Description for each file:
-base_path: in each file this variable defined the path common to both input and output folders
+base_path: in each file this variable states the path common to both input and output folders
 01_finding_error_frames_cdg.py:
     Input_folder: should contain openface csv files for entire data
     Output: saves the deleted and interpolated error files in the "error_info" folder defined in the outer_path variable
@@ -19,6 +19,27 @@ base_path: in each file this variable defined the path common to both input and 
 04_frame_selection_cdg.py:
     Input_folder (initial_path_avec): containing the openface csv files as created in the previous step - after converting radians to degrees
     Output_folder (outer_path_avec): Path to save the updated openface csv files (with frames at 10 frames per second and considering only first 5 minutes of data)
+
+11_headpose_to_kineme_cdg.py:
+    Input_folder (initial_dir): Containing all processed openface csv files
+    Output_folder (output_dir): Creating 5-sec head pose segments from the csv file to create different matrices used for kineme discovery adn representation
+    bdi_con_files, bdi_pat_files, avec_con_files, avec_pat_files: Control and patient files for both the datasets. I have created different csv files containing all
+    patient and control file name and label - bdi_con_files format (folder_name, file_name, file_label)
+    In this case, the file labels are defined as [1 for patient, 0 for Control files]
+
+    kineme_train_list: it contains all the control data files that are used for discovering the kineme model
+    kineme_test_list: contains the patient files that are represented based on the discovered model
+    In case of Pitts data, all files will be considered in the test_list, no need to create a kineme_train_list in this case. Create one file containing all files of the Pitts dataset
+    with their corresponding labels
+
+kineme_methods_cdg.py:
+    Correct the code to read the file directly from teh folder which contains the file
+    Remove the if-else statements and just add the code to directly read each file
+
+
+
+
+
 
 
 
