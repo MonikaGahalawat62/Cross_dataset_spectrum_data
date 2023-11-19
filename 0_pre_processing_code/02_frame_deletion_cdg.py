@@ -65,9 +65,11 @@ def interpolate_error_frames(input_path):
 
 
 # path containing the actual openface csv files - this code overwrites the files by removing deleted frames
-initial_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_avec/"
+# print(os.listdir(path))
+initial_path = "./../../../Desktop/Contri_2_updated/2_avec_data/21_preprocessed_files/avec_files/"
+print(os.listdir(initial_path))
 # output path to save the actual files - since it is the same as input path - to overwrite the csv files
-outer_path = "./../../../../Desktop/Regression_analysis/1_preprocessed_data/1_avec/"
+outer_path = "./../../../Desktop/Contri_2_updated/2_avec_data/21_preprocessed_files/avec_files/"
 # deleted frames can be found in this folder
 deleted_frame_path = initial_path + "error_info/avec"
 delete_error_frames(initial_path, deleted_frame_path)
