@@ -17,6 +17,8 @@ def frame_select_avec_10fps(avec_input_path, avec_output_path):
         # print(each_file_shape)
         if each_file_shape[0] < 3000:
             print("This file has less")
+            final_each_file = read_each_file.head(3000)
+            print(final_each_file.shape)
         # for more than 2 minutes
         elif 3000 <= each_file_shape[0] < 6000:
             print("for more than 2 mins")
@@ -81,15 +83,15 @@ def frame_select_avec_20fps(input_path, output_path):
 code_try = 4
 segment_length = 5
 segment_overlap = segment_length / 2
-frame_per_second = 20
+frame_per_second = 10
 # path common between the input and output folder path
-base_path = "./../../../../Desktop/Contri_2/"
+base_path = "./../../../Desktop/Contri_2_updated/2_avec_data/"
 # input files path - containing the actual openface csv files after removing error and converting to degrees
-initial_path_avec = base_path + "Cdg_files/2_initial_pose_data/2_avec_initial/"
+initial_path_avec = "./../../../Desktop/Contri_2_updated/2_avec_data/22_pre_files/"
+print(os.listdir(base_path))
 # output folder path - files will be saved after extracting frame with 10 frame per second for each openface csv file
-outer_path_avec = f"{base_path}Cdg_files_try{code_try}_seg{segment_length}_fps{frame_per_second}/" \
-                  f"3_final_pose_data_{code_try}_{segment_length}_{frame_per_second}/3_avec_final_" \
-                  f"{code_try}_{segment_length}_{frame_per_second}/"
+outer_path_avec = f"{base_path}Cdg_files_try{code_try}_seg{segment_length}_fps{frame_per_second}/"
+# pri
 
 frame_select_avec_10fps(initial_path_avec, outer_path_avec)
 
