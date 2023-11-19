@@ -17,25 +17,25 @@ angle_val_added = 180  # 180 has been added to all head pose values for better c
 
 
 # common path for all input and output folders
-base_path = "./../../../../Desktop/Contri_2/Cdg_files_try1_seg" + str(segment_length) + "_fps" + \
-             str(frame_per_second) + "/"
+base_path = "./../../../Desktop/Contri_2_updated/2_avec_data/"
 # input folder path - containing all processed openface csv files
-initial_dir = base_path + "3_final_pose_data/"
+initial_dir = base_path + "Cdg_files_try4_seg" + str(segment_length) + "_fps" + \
+             str(frame_per_second) + "/"
 #
 output_dir = base_path + "4_kineme_input_features/configs_seg" + str(segment_length) + "_fps" + \
              str(frame_per_second) + "_csv/configs2_avec_csv/"
 # Csv files containing the control and patient file information - for labeling
 # the file contains - folder_name, file_name and label ( 1 for patient and 2 for control)
 # based on this information, change the file and folder names in the kineme_methods_cdg.py file as well
-bdi_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_control_files.csv", header=None))
-bdi_pat_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_patient_files.csv", header=None))
+# bdi_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_control_files.csv", header=None))
+# bdi_pat_files = np.array(pd.read_csv(base_path + "3_final_pose_data/bdi_patient_files.csv", header=None))
 avec_con_files = np.array(pd.read_csv(base_path + "3_final_pose_data/avec_control_files.csv", header=None))
 avec_pat_files = np.array(pd.read_csv(base_path + "3_final_pose_data/avec_patient_files.csv", header=None))
 
 # kineme_train_list is the list of files used to discover kinemes
 kineme_train_list = avec_con_files
 # kineme_test_list is the list of files that are to be represented using the discovered kinemes
-kineme_test_list = np.concatenate([avec_pat_files, bdi_con_files, bdi_pat_files])
+kineme_test_list = np.concatenate(avec_pat_files)
 # print(kineme_train_list)
 print(len(kineme_train_list))
 print(len(kineme_test_list))
